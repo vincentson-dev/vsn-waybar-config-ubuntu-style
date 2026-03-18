@@ -1,83 +1,56 @@
 {
     "layer": "top",
-    "position": "top",
-    "height": 28,
+    "position": "left",
+    "width": 34,
     "spacing": 0,
     "exclusive": true,
     "reload_style_on_change": true,
-    "margin-top": 0,
-    "margin-bottom": 0,
     "modules-left": [
         "custom/arch",
-        "custom/sep",
-        "hyprland/workspaces",
-        "cpu",
-        "memory"
-    ],
-    "modules-center": [],
-    "modules-right": [
         "network",
         "bluetooth",
         "pulseaudio",
         "custom/powermode",
-        "custom/clock-nyc",
-        "custom/clock-ph",
-        "clock",
-        "battery",
+        "custom/terminal",
+        "custom/vscode",
+        "custom/clock-nyc-h",
+        "custom/clock-nyc-m",
+        "custom/clock-nyc-s",
+        "custom/clock-ph-h",
+        "custom/clock-ph-m",
+        "custom/clock-ph-s",
+        "custom/date-month",
+        "custom/date-day",
         "tray"
+    ],
+    "modules-center": [],
+    "modules-right": [
+        "hyprland/workspaces",
+        "battery"
     ],
     "custom/arch": {
         "format": "",
         "tooltip": false,
         "on-click": "hyprctl dispatch exec \"[float;center;size 800 500] ghostty -e bash -c 'fastfetch; read -n1'\""
     },
-    "custom/sep": {
-        "format": "|",
-        "tooltip": false
+    "custom/terminal": {
+        "format": "",
+        "tooltip-format": "Terminal",
+        "on-click": "ghostty"
     },
-    "hyprland/workspaces": {
-        "format": "{icon}",
-        "format-icons": {
-            "active": "",
-            "default": "",
-            "urgent": "",
-            "empty": ""
-        },
-        "on-scroll-up": "hyprctl dispatch workspace e+1",
-        "on-scroll-down": "hyprctl dispatch workspace e-1",
-        "persistent-workspaces": {
-            "*": 5
-        }
-    },
-    "cpu": {
-        "format": "  {usage}%",
-        "interval": 2,
-        "tooltip-format": "CPU {usage}%",
-        "states": {
-            "warning": 70,
-            "critical": 90
-        }
-    },
-    "memory": {
-        "format": "  {used:0.1f}G",
-        "interval": 5,
-        "tooltip-format": "RAM {used:0.1f}G / {total:0.1f}G",
-        "states": {
-            "warning": 70,
-            "critical": 90
-        }
-    },
-    "clock": {
-        "format": "{:%a %d %b}",
-        "tooltip-format": "<tt>{calendar}</tt>"
+    "custom/vscode": {
+        "format": "󰨞",
+        "tooltip-format": "VS Code",
+        "on-click": "code"
     },
     "network": {
         "format-wifi": "",
         "format-ethernet": "",
         "format-disconnected": "",
         "tooltip-format-wifi": "{essid}  {signalStrength}%",
+        "tooltip-format-ethernet": "{ifname}  {ipaddr}",
         "interval": 5,
-        "on-click": "nm-connection-editor"
+        "on-click": "hyprctl dispatch exec \"[float;center;size 800 500] ghostty -e impala\""
     },
     "bluetooth": {
         "format": "",
@@ -97,7 +70,7 @@
             ]
         },
         "tooltip-format": "{volume}%  {desc}",
-        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click": "hyprctl dispatch exec \"[float;center;size 800 500] ghostty -e wiremix\"",
         "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +2%",
         "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -2%"
     },
@@ -109,25 +82,40 @@
         "on-click-right": "~/.config/waybar/scripts/powermode-cycle.sh reverse"
     },
     "custom/clock-nyc": {
-        "exec": "TZ='America/New_York' date +'NYC  %H:%M'",
+        "exec": "~/.config/waybar/scripts/clock-nyc.sh",
         "interval": 10,
-        "format": "{}"
+        "format": "{}",
+        "tooltip-format": "New York"
     },
     "custom/clock-ph": {
-        "exec": "TZ='Asia/Manila' date +'PH  %H:%M'",
+        "exec": "~/.config/waybar/scripts/clock-ph.sh",
         "interval": 10,
-        "format": "{}"
+        "format": "{}",
+        "tooltip-format": "Philippines"
+    },
+    "clock": {
+        "format": "{:%m}\n{:%d}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 4
     },
     "battery": {
-        "format": "{icon}  {capacity}%",
-        "format-charging": "  {capacity}%",
-        "format-plugged": "  {capacity}%",
+        "format": "{icon}",
+        "format-charging": "󰂄",
+        "format-plugged": "󰂅",
         "format-icons": [
-            "",
-            "",
-            "",
-            "",
-            ""
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
         ],
         "tooltip-format": "{capacity}%  {timeTo}",
         "states": {
@@ -135,8 +123,66 @@
             "critical": 15
         }
     },
-    "tray": {
-        "icon-size": 14,
-        "spacing": 6
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "I",
+            "2": "II",
+            "3": "III",
+            "4": "IV",
+            "5": "V",
+            "6": "VI",
+            "7": "VII",
+            "8": "VIII",
+            "9": "IX",
+            "10": "X"
+        },
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "persistent-workspaces": {},
+        "orientation": "vertical",
+        "active-only": true
+    },
+    "custom/clock-nyc-h": {
+        "exec": "echo 'NY'",
+        "interval": 3600,
+        "format": "{}",
+        "tooltip-format": "New York"
+    },
+    "custom/clock-nyc-m": {
+        "exec": "TZ='America/New_York' date +'%H'",
+        "interval": 10,
+        "format": "{}"
+    },
+    "custom/clock-ph-h": {
+        "exec": "echo 'PH'",
+        "interval": 3600,
+        "format": "{}",
+        "tooltip-format": "Philippines"
+    },
+    "custom/clock-ph-m": {
+        "exec": "TZ='Asia/Manila' date +'%H'",
+        "interval": 10,
+        "format": "{}"
+    },
+    "custom/clock-nyc-s": {
+        "exec": "TZ='America/New_York' date +'%M'",
+        "interval": 10,
+        "format": "{}"
+    },
+    "custom/clock-ph-s": {
+        "exec": "TZ='Asia/Manila' date +'%M'",
+        "interval": 10,
+        "format": "{}"
+    },
+    "custom/date-month": {
+        "exec": "date +'%m'",
+        "interval": 3600,
+        "format": "{}"
+    },
+    "custom/date-day": {
+        "exec": "date +'%d'",
+        "interval": 3600,
+        "format": "{}"
     }
 }

@@ -1,6 +1,6 @@
 * {
     font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 400;
     border: none;
     border-radius: 0;
@@ -10,119 +10,361 @@
 }
 
 window#waybar {
-    background: rgba(10, 10, 10, 0.95);
+    background: rgba(8, 8, 8, 0.97);
     color: #c0c0c0;
-    border-bottom: 1px solid #222222;
+    border-right: 1px solid #1a1a1a;
 }
 
 tooltip {
     background: #0a0a0a;
-    border: 1px solid #333333;
+    border: 1px solid #2a2a2a;
     color: #c0c0c0;
     padding: 6px 10px;
 }
 
 tooltip label { color: #c0c0c0; }
 
-/* ── Arch logo ───────────────────────────────────────── */
-#custom-arch {
-    font-size: 14px;
-    color: #c0c0c0;
-    padding: 0 12px;
-    margin: 0 4px;
-    transition: color 0.15s ease;
-}
-
-#custom-arch:hover { color: #ffffff; }
-
-/* ── Separator ───────────────────────────────────────── */
-#custom-sep {
-    color: #2a2a2a;
-    padding: 0;
-    margin: 0;
-    font-size: 14px;
-}
-
-/* ── Workspaces ──────────────────────────────────────── */
-#workspaces { padding: 0 6px; }
-
-#workspaces button {
-    color: #606060;
-    background: transparent;
-    padding: 0 5px;
-    font-size: 13px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.1s ease;
-}
-
-#workspaces button.active {
-    color: #ffffff;
-    border-bottom: 1px solid #ffffff;
-}
-
-#workspaces button:hover {
-    color: #888888;
-    background: transparent;
-    border-bottom: 1px solid #555555;
-    box-shadow: none;
-}
-
-#workspaces button.urgent {
-    color: #cc3333;
-    border-bottom: 1px solid #cc3333;
-}
-
-/* ── All modules base ────────────────────────────────── */
-#cpu,
-#memory,
+/* ── All modules same square size ────────────────────── */
+#custom-arch,
 #network,
 #bluetooth,
 #pulseaudio,
 #custom-powermode,
+#custom-terminal,
+#custom-vscode,
+#battery,
 #custom-clock-nyc,
 #custom-clock-ph,
 #clock,
-#battery,
-#tray {
-    color: #c0c0c0;
-    padding: 0 12px;
-    border-left: 1px solid #1c1c1c;
-    transition: color 0.15s ease;
+#tray,
+#workspaces button {
+    min-height: 34px;
+    min-width: 34px;
+    padding: 9px 0;
+    border-bottom: 1px solid #111111;
+    transition: all 0.15s ease;
 }
 
-#cpu:hover,
-#memory:hover,
+/* ── Arch ────────────────────────────────────────────── */
+#custom-arch {
+    font-size: 14px;
+    color: #ffffff;
+    border-bottom: 1px solid #2a2a2a;
+    margin-bottom: 2px;
+    padding-right: 8px;
+}
+#custom-arch:hover { background: rgba(255,255,255,0.06); }
+
+/* ── System icons ────────────────────────────────────── */
+#network,
+#bluetooth,
+#pulseaudio,
+#custom-powermode {
+    font-size: 13px;
+    color: #444444;
+}
+
+#network    { padding-right: 8px; }
+#pulseaudio { padding-right: 8px; }
+
 #network:hover,
 #bluetooth:hover,
 #pulseaudio:hover,
-#custom-powermode:hover,
-#battery:hover { color: #ffffff; }
-
-/* ── States ──────────────────────────────────────────── */
-#cpu.warning, #memory.warning { color: #999999; }
-#cpu.critical, #memory.critical {
-    color: #cc3333;
-    animation: pulse 0.8s ease infinite alternate;
+#custom-powermode:hover {
+    color: #ffffff;
+    background: rgba(255,255,255,0.05);
 }
 
-#network.disconnected { color: #2a2a2a; }
-#bluetooth.disabled   { color: #2a2a2a; }
-#bluetooth.connected  { color: #ffffff; }
-#pulseaudio.muted     { color: #2a2a2a; }
+/* ── App launchers ───────────────────────────────────── */
+#custom-terminal,
+#custom-vscode {
+    font-size: 13px;
+    color: #444444;
+}
 
-#battery.charging { color: #ffffff; }
-#battery.warning:not(.charging)  { color: #888888; }
+#custom-terminal { border-top: 1px solid #2a2a2a; margin-top: 2px; }
+#custom-vscode   { padding-right: 8px; }
+
+#custom-terminal:hover,
+#custom-vscode:hover {
+    color: #ffffff;
+    background: rgba(255,255,255,0.05);
+}
+
+/* ── Battery ─────────────────────────────────────────── */
+#battery {
+    font-size: 13px;
+    color: #444444;
+    border-top: 1px solid #2a2a2a;
+    margin-top: 2px;
+}
+#battery:hover { color: #ffffff; background: rgba(255,255,255,0.05); }
+#battery.charging { color: #c0c0c0; }
+#battery.warning:not(.charging)  { color: #666666; }
 #battery.critical:not(.charging) {
     color: #cc3333;
     animation: pulse 1s ease infinite alternate;
 }
 
+/* ── Clocks ──────────────────────────────────────────── */
+#custom-clock-nyc,
+#custom-clock-ph {
+    font-size: 7px;
+    color: #303030;
+    min-height: 34px;
+    padding: 9px 0;
+    letter-spacing: 0.02em;
+}
+#custom-clock-nyc { border-top: 1px solid #1a1a1a; }
+#custom-clock-nyc:hover,
+#custom-clock-ph:hover { color: #888888; }
+
+#clock {
+    font-size: 7px;
+    color: #383838;
+    min-height: 34px;
+    padding: 9px 0;
+    border-bottom: 1px solid #2a2a2a;
+    margin-bottom: 2px;
+}
+
 /* ── Tray ────────────────────────────────────────────── */
+#tray { padding: 9px 0; }
 #tray > .passive { -gtk-icon-effect: dim; }
 #tray > .needs-attention { -gtk-icon-effect: highlight; }
 
-/* ── Pulse animation ─────────────────────────────────── */
+/* ── States ──────────────────────────────────────────── */
+#network.disconnected { color: #1e1e1e; }
+#bluetooth.disabled   { color: #1e1e1e; }
+#bluetooth.connected  { color: #c0c0c0; }
+#pulseaudio.muted     { color: #1e1e1e; }
+
+/* ── Workspaces ──────────────────────────────────────── */
+#workspaces {
+    margin-top: 6px;
+    border-top: 1px solid #2a2a2a;
+}
+
+#workspaces button {
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #252525;
+    border-left: 2px solid transparent;
+}
+
+#workspaces button.active {
+    color: #ffffff;
+    border-left: 2px solid #ffffff;
+    background: rgba(255,255,255,0.05);
+}
+
+#workspaces button:hover {
+    color: #555555;
+    border-left: 2px solid #333333;
+    background: rgba(255,255,255,0.03);
+    box-shadow: none;
+}
+
+#workspaces button.urgent {
+    color: #cc3333;
+    border-left: 2px solid #cc3333;
+}
+
 @keyframes pulse {
     from { opacity: 1.0; }
     to   { opacity: 0.4; }
+}
+
+#custom-terminal {
+    padding-right: 8px;
+}
+
+/* ── Match all icons to arch logo color ──────────────── */
+#network,
+#bluetooth,
+#pulseaudio,
+#custom-powermode,
+#custom-terminal,
+#custom-vscode,
+#battery,
+#custom-clock-nyc,
+#custom-clock-ph,
+#clock,
+#tray,
+#workspaces button.active {
+    color: #ffffff;
+}
+
+#bluetooth {
+    padding-right: 8px;
+}
+
+#bluetooth {
+    padding-right: 9px;
+}
+
+#bluetooth {
+    padding-right: 7px;
+}
+
+#bluetooth {
+    padding-right: 6px;
+}
+
+#bluetooth {
+    padding-right: 5px;
+}
+
+#bluetooth {
+    padding-right: 4px;
+}
+
+#bluetooth {
+    padding-right: 3px;
+}
+
+#bluetooth {
+    padding-right: 2px;
+}
+
+#custom-powermode {
+    padding-right: 2px;
+}
+
+#custom-clock-nyc,
+#custom-clock-ph {
+    font-size: 9px;
+}
+
+#clock {
+    font-size: 9px;
+}
+
+#custom-clock-nyc-h,
+#custom-clock-nyc-m,
+#custom-clock-ph-h,
+#custom-clock-ph-m {
+    font-size: 9px;
+    color: #ffffff;
+    min-height: 20px;
+    padding: 4px 0;
+    border-bottom: none;
+}
+
+#custom-clock-nyc-h { border-top: 1px solid #1a1a1a; padding-top: 8px; }
+#custom-clock-nyc-m { border-bottom: 1px solid #1a1a1a; padding-bottom: 8px; }
+#custom-clock-ph-h  { padding-top: 8px; }
+#custom-clock-ph-m  { border-bottom: 1px solid #1a1a1a; padding-bottom: 8px; }
+
+#custom-vscode {
+    padding-right: 2px;
+}
+
+#custom-terminal {
+    padding-right: 2px;
+}
+
+#custom-terminal {
+    padding-right: 3px;
+}
+
+#custom-clock-nyc-h,
+#custom-clock-ph-h {
+    font-size: 7px;
+    color: #555555;
+    min-height: 18px;
+    padding: 6px 0 2px 0;
+    border-bottom: none;
+    letter-spacing: 0.1em;
+}
+
+#custom-clock-nyc-m,
+#custom-clock-ph-m {
+    font-size: 9px;
+    color: #ffffff;
+    min-height: 18px;
+    padding: 2px 0;
+    border-bottom: none;
+}
+
+#custom-clock-nyc-s,
+#custom-clock-ph-s {
+    font-size: 9px;
+    color: #ffffff;
+    min-height: 18px;
+    padding: 2px 0 6px 0;
+    border-bottom: 1px solid #1a1a1a;
+    margin-bottom: 2px;
+}
+
+#custom-clock-nyc-h { border-top: 1px solid #1a1a1a; margin-top: 2px; }
+
+#custom-clock-nyc-h,
+#custom-clock-ph-h {
+    color: #ffffff;
+}
+
+#custom-clock-nyc-h,
+#custom-clock-nyc-m,
+#custom-clock-nyc-s,
+#custom-clock-ph-h,
+#custom-clock-ph-m,
+#custom-clock-ph-s {
+    font-size: 11px;
+}
+
+#custom-clock-nyc-h,
+#custom-clock-nyc-m,
+#custom-clock-nyc-s,
+#custom-clock-ph-h,
+#custom-clock-ph-m,
+#custom-clock-ph-s {
+    font-size: 13px;
+}
+
+#custom-arch {
+    font-size: 20px;
+}
+
+#custom-arch {
+    padding-right: 2px;
+}
+
+#custom-arch {
+    padding-right: 3px;
+}
+
+#custom-arch {
+    padding-right: 4px;
+}
+
+#custom-arch {
+    padding-right: 5px;
+}
+
+#custom-date-month,
+#custom-date-day {
+    font-size: 11px;
+    color: #ffffff;
+    min-height: 18px;
+    padding: 4px 0;
+    border-bottom: none;
+}
+
+#custom-date-month {
+    border-top: 1px solid #1a1a1a;
+    margin-top: 2px;
+    padding-top: 8px;
+}
+
+#custom-date-day {
+    border-bottom: 1px solid #1a1a1a;
+    margin-bottom: 2px;
+    padding-bottom: 8px;
+}
+
+#custom-date-month,
+#custom-date-day {
+    font-size: 13px;
 }

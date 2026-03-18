@@ -1,1 +1,1 @@
-# vsn-waybar-config
+# vsn-waybar-config-ubuntu-style
